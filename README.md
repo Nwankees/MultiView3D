@@ -55,14 +55,3 @@ This is **experimental**: consecutive images must have reliable overlap and para
 ## Optimization experiment
 
 `src/multiview3d/refinement.py` provides `refine_two_view(...)`, which refines paired observations, camera rotation, translation direction, and landmarks with SciPy. The CLI intentionally limits dense optimization to at most 50 landmarks so the computation remains manageable.
-
-## What's next
-
-1. Validate incremental reconstruction on real calibrated image sequences.
-2. Add outlier pruning and scalable bundle adjustment.
-3. Compare against COLMAP on public scenes.
-4. Introduce and evaluate learned geometry models.
-
-## Interview notes
-
-Be able to explain essential versus fundamental matrices, camera intrinsics, triangulation, cheirality, scale ambiguity, robust losses, and the difference between reprojection error and ground-truth reconstruction accuracy.
