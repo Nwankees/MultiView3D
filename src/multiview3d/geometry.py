@@ -17,6 +17,8 @@ class Reconstruction:
     match_count: int
     inlier_count: int
     median_reprojection_error: float
+    first_observations: np.ndarray
+    second_observations: np.ndarray
 
 
 def match_orb(first_image, second_image):
@@ -175,6 +177,8 @@ def reconstruct(first_pixels, second_pixels, intrinsics, threshold_px=1.5):
         match_count=match_count,
         inlier_count=len(points),
         median_reprojection_error=median_error,
+        first_observations=first_inliers,
+        second_observations=second_inliers,
     )
 
 
