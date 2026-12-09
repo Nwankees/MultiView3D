@@ -1,28 +1,46 @@
 # MultiView3D
 
-**Status: early classical two-view reconstruction prototype.** No pretrained foundation model, COLMAP comparison, or bundle adjustment is implemented yet.
+Classical two-view 3D reconstruction, with a small-scene bundle-adjustment experiment.
 
-## Setup
+## What works
+
+- ORB descriptors and ratio-test correspondence filtering.
+- Essential-matrix RANSAC, relative camera-pose recovery and triangulation.
+- Cheirality filtering, reprojection-error reporting, and sparse PLY export.
+- Optional Python API for robust two-view bundle adjustment with an explicitly fixed monocular scale gauge.
+- Synthetic geometry and optimizer regression tests.
+
+This is not yet a general multiview reconstruction system. VGGT, DUSt3R, COLMAP evaluation, multi-camera tracks, and scalable sparse optimization are still future work.
+
+## Install
+
 ```bash
 python -m pip install -r requirements.txt
 python -m pytest -q
-python run.py first.jpg second.jpg --fx 700 --fy 700 --cx 320 --cy 240 --output cloud.ply
 ```
-The camera calibration values are examples, not defaults that work for all images.
 
-## How it works
-1. Detect ORB image features and ratio-filter descriptor matches.
-2. Estimate essential matrix with calibrated camera intrinsics and RANSAC.
-3. Recover relative pose and triangulate correspondences.
-4. Remove negative-depth triangulations and export a sparse PLY point cloud.
-5. Report median pixel reprojection error.
+## Two-image example
 
-**Limitations:** No absolute scale for monocular geometry; no multi-image sequence pipeline, learned model comparison, bundle adjustment or ground-truth benchmark yet. Reprojection consistency is not the same as reconstruction accuracy.
+```bash
+python run.py image_01.jpg image_02.jpg \
+    --fx 700 --fy 700 --cx 320 --cy 240 --output cloud.ply
+```
 
-## Next experiments
-- Collect calibrated image sequences.
-- Add multiview triangulation, a bundle-adjustment optimizer, and reference COLMAP results.
-- Evaluate a pretrained geometric vision model only after the classical baseline is reliable.
+Intrinsics above are placeholders. Use measured focal lengths and principal point for your camera.
 
-## Interview study
-Explain the essential vs fundamental matrix, RANSAC, cheirality, low parallax, and why translation has no metric scale.
+The sparse point cloud is not metric because monocular two-view geometry cannot recover baseline length.
+
+## Optimization experiment
+
+`src/multiview3d/refinement.py` provides `refine_two_view(...)`, which refines paired observations, camera rotation, translation direction, and landmarks with SciPy. It is deliberately separate from the CLI until robust correspondence tracking and performance limits are addressed.
+
+## What's next
+
+1. Support calibrated image sequences and consistent landmark IDs.
+2. Add sparse bundle adjustment with the appropriate gauge constraints.
+3. Compare against COLMAP on public scenes.
+4. Introduce and evaluate learned geometry models.
+
+## Interview notes
+
+Be able to explain essential versus fundamental matrices, camera intrinsics, triangulation, cheirality, scale ambiguity, robust losses, and the difference between reprojection error and ground-truth reconstruction accuracy.
