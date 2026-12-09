@@ -67,7 +67,7 @@ def refine_two_view(first_pixels, second_pixels, intrinsics, points,
 
     def residuals(parameters):
         candidate_rotation, _ = cv2.Rodrigues(parameters[:3])
-        candidate_translation = parameters[3:6]
+        candidate_translation = parameters[3:6].copy()
         candidate_translation /= max(np.linalg.norm(candidate_translation), 1e-12)
         candidate_points = parameters[6:].reshape(-1, 3)
 
