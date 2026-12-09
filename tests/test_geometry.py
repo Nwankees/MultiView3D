@@ -50,5 +50,7 @@ def test_synthetic_scene():
     )
 
     assert reconstruction.inlier_count >= 130
+    assert reconstruction.first_observations.shape == (reconstruction.inlier_count, 2)
+    assert reconstruction.second_observations.shape == (reconstruction.inlier_count, 2)
     assert reconstruction.median_reprojection_error < 0.05
     assert direction_similarity > 0.9
